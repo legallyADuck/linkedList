@@ -8,10 +8,12 @@ export default {
   output: {
     filename: "bundle.js",
     path: path.resolve(import.meta.dirname, "dist"), // return directory path of dist as a string
+    publicPath: "/",
     clean: true, // clean outdated dist files
   },
-  devtool: "eval-source-map", // otherwise the lines/files wont match up
+  devtool: "source-map", // otherwise the lines/files wont match up
   devServer: {
+    static: "./dist",
     watchFiles: ["./src/template.html"], // watch template in src
   },
   plugins: [
